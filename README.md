@@ -1,16 +1,50 @@
-# React + Vite
+# 🌞 Daily Motivation Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React app that fetches and displays random motivational quotes with a like system.
 
-Currently, two official plugins are available:
+## 🚀 Features
+- Fetches a random quote from API on load
+- New Quote button to fetch another quote
+- Like / Unlike quotes
+- Liked quotes persist using localStorage
+- Fallback quotes if API fails
+- Shows total liked quotes count
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ⚙️ How It Works
 
-## React Compiler
+### On App Load
+- useEffect runs once (empty [])
+- Fetches a random quote from the API
+- Loads saved liked quotes from localStorage
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### New Quote Button
+- Calls fetchQuote() again
+- Fetches a new random quote from the API
+- Button is disabled while fetching to prevent spam
 
-## Expanding the ESLint configuration
+### Like / Unlike Button
+- find() checks if quote is already liked
+- If not liked → adds quote to likedQuotes array → saves to localStorage
+- If already liked → removes quote using filter() → saves to localStorage
+- Button switches between ❤️ Like and 💔 Unlike automatically
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### localStorage
+- Liked quotes are saved as a string using JSON.stringify
+- Loaded back as an array using JSON.parse
+- Survives page refresh!!
+
+### Error Handling
+- If API fails → catch block shows a hardcoded fallback quote
+- finally block always sets loading to false
+
+## 🛠️ Tech Stack
+- React
+- Vite
+- CSS
+
+## 📦 How to Run
+npm install
+npm run dev
+
+## 🔗 API Used
+https://api.quotable.io/random
